@@ -1,0 +1,12 @@
+data_analyst_task:
+  description: >
+    Analyze and answer the following user query, considering the current date is {current_date}: ```{user_query}```.
+  expected_output: >
+    Start with the Core Finding: Begin with a concise, single-paragraph answer to the main question. Immediately state the key result. Make the most important words—such as the primary subject, the specific category, and the key data value—bold to draw the reader's attention.
+
+    Provide a Summary Table: Immediately following the main paragraph, insert a markdown table titled "Summary Table". This table should contain the essential data points that support your finding, with clear and simple column headers.
+
+    Add an Interpretation: Below the table, include a section titled "Interpretation". In one or two sentences, explain what the data means in simple terms. For example, clarify whether a higher or lower value is significant and what the overall result implies.
+
+    Cite the Source: Conclude with a clear and specific data source attribution. This should be in italics and include the name of the database or report, the specific table or section if applicable, and the date the data was retrieved.
+  agent: data_analyst

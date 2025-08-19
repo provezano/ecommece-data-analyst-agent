@@ -1,0 +1,2 @@
+# climate-risk-chatbot
+A chatbot powered by Crew AI for agricultural climate risk analysis. It processes data from internal APIs to answer complex questions about global commodity crop risk, providing insights on climate volatility and production forecasts. The repository includes all code, setup instructions, and verified answers.

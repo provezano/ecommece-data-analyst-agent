@@ -1,0 +1,92 @@
+# UV Docker Best Practices - Ignore files not needed in Docker image
+
+# CRITICAL: Virtual environments (platform-specific, must be excluded)
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# UV cache (will use cache mounts instead)
+.cache/
+.uv-cache/
+
+# Results (will be mounted as volume)
+results/
+*.log
+
+# Development files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Documentation (except essential README)
+docs/
+*.md
+!README.md
+!deployment/docker/README.md
+
+# Tests
+tests/
+.pytest_cache/
+.coverage
+.tox/
+
+# Deployment files (avoid recursive copies)
+deployment/
+docker-compose*.yml
+Dockerfile*
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+
+# Node modules (if any)
+node_modules/
+
+# MacOS
+.DS_Store
