@@ -1,0 +1,22 @@
+QUESTION 6: What are the top 3 countries with the lowest historical climate risk?
+CATEGORY: 📊 Lowest Risk Countries
+DESCRIPTION: Identify safest countries historically based on average risk scores
+============================================================
+ANSWER:
+**Core Finding**: The three countries with the **lowest historical climate risk** (as measured by average historical WAPR across all major commodities) are **Cambodia**, **Malaysia**, and **Cameroon**. Cambodia leads with the lowest average risk score of **13.0**, followed by Malaysia at **17.9**, and Cameroon at **19.2**.
+
+### Summary Table
+
+| Country   | Average Historical Climate Risk (WAPR) |
+|-----------|----------------------------------------|
+| Cambodia  | 13.0                                   |
+| Malaysia  | 17.9                                   |
+| Cameroon  | 19.2                                   |
+
+**Interpretation**: A lower WAPR value indicates reduced vulnerability to climate-driven disruptions in crop production. These three countries have demonstrated the most stable climate risk profiles based on historical data, resulting in greater supply chain reliability when sourcing commodity crops.
+
+*Source: Climate Intelligence Platform, "climate_risk_by_country" table, data retrieved 2025-08-19.*
+
+============================================================
+Execution Time: 8.58 seconds
+Timestamp: 2025-08-19T01:35:53.000608

@@ -1,0 +1,22 @@
+QUESTION 1: What country has the highest current climate risk?
+CATEGORY: 🌡️ Current Climate Risk
+DESCRIPTION: Find country with highest current climate risk for commodities in current season
+============================================================
+ANSWER:
+**Core Finding:**  
+The country with the highest current climate risk in 2025 is **Pakistan**, specifically for the commodity **Rice**, with a **WAPR (Weather-Adjusted Production Risk) value of 48.8**. This indicates that among all tracked countries and major crops, Pakistan's rice sector faces the most acute climate-related production volatility at this time.
+
+**Summary Table**
+
+| Country   | Country Code | Commodity | 2025 avg WAPR (Risk Score) |
+|-----------|--------------|-----------|----------------------------|
+| Pakistan  | PK           | Rice      | 48.8                       |
+
+**Interpretation:**  
+A higher WAPR indicates greater climate-driven production risk. The value of 48.8 for Pakistan (Rice) is the highest among all monitored country-crop pairs for 2025, signaling major disruption potential for supply chains reliant on Pakistani rice due to climate impacts.
+
+*Source: database, “climate_risk_by_country” table, data retrieved for 2025-08-19.*
+
+============================================================
+Execution Time: 11.91 seconds
+Timestamp: 2025-08-19T01:34:17.631349

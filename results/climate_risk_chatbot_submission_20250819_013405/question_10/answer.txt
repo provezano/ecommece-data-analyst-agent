@@ -1,0 +1,32 @@
+QUESTION 10: Which regions are showing spikes in upcoming seasonal climate risk?
+CATEGORY: ⚠️ Risk Spikes
+DESCRIPTION: Identify regions with increasing upcoming risk levels
+============================================================
+ANSWER:
+**Core Finding:**  
+Regions showing notable spikes in upcoming seasonal climate risk include **India (Wheat)**, **Pakistan (Wheat)**, and **Bangladesh (Rice)**, each flagged as "More risky" and recording some of the highest projected risk scores for the coming season. Several South American producers (notably Brazil and Argentina) also appear with elevated risk, particularly for soybeans and corn.
+
+### Summary Table
+
+| Country      | Commodity                 | Upcoming Year Risk Score | Risk Level     |
+|--------------|---------------------------|--------------------------|---------------|
+| **India**        | Wheat                     | **43.3**                  | More risky     |
+| **Pakistan**     | Wheat                     | **42.1**                  | More risky     |
+| **Bangladesh**   | Rice                      | **41.2**                  | More risky     |
+| Brazil       | Soya beans                | 33.0                     | More risky     |
+| Argentina    | Corn: Commodity Tracked   | 31.4                     | More risky     |
+| Argentina    | Soya beans                | 30.3                     | More risky     |
+| China        | Wheat                     | 28.9                     | Less risky     |
+| Brazil       | Rice                      | 28.5                     | Just as risky  |
+| Indonesia    | Rice                      | 21.9                     | Just as risky  |
+| Brazil       | Corn: Commodity Tracked   | 18.8                     | Just as risky  |
+
+### Interpretation
+
+Higher **upcoming year risk scores** (especially those above 40) signal a significant elevation in climate-related disruption risk for staple crops in the highlighted regions. This pattern suggests imminent seasonal stress in major food production zones, potentially impacting supply and price volatility.
+
+*Source: Climate Risk Intelligence Platform, Table: "climate_risk_compared_to_historical", data retrieved 2025-08-19.*
+
+============================================================
+Execution Time: 12.87 seconds
+Timestamp: 2025-08-19T01:36:38.659955

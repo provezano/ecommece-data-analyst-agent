@@ -1,0 +1,39 @@
+QUESTION 3: What year was most similar to this season in terms of climate risk?
+CATEGORY: 📅 Historical Similarity
+DESCRIPTION: Find historical year most similar to current season
+============================================================
+ANSWER:
+**Core Finding:**  
+For the current 2025 growing season, the **most similar historical years in terms of climate risk** for major global commodity crops are primarily **2021 and 2022**, exhibiting low to moderate risk levels based on WAPR scores. For example, the global seasons for **oil palm fruit, soya beans, and rice** most resemble **2021**, and **wheat** is most similar to **2022**. This pattern is consistent across numerous key producing nations and commodities, indicating that the **2021 and 2022 seasons provide the best recent analogues for supply chain risk management and yield expectations in 2025**.
+
+### Summary Table
+
+| Commodity           | Country/Region    | Most Similar Year | Historical WAPR | Risk Category    | Star Rating | Production    | Area Harvested | Yield | Yield Rating |
+|---------------------|------------------|------------------|-----------------|------------------|-------------|---------------|----------------|-------|--------------|
+| Oil palm fruit      | Global           | 2021             | 17.5            | Low              | 4           | 73,075,000    | 25,362,000     | 2.88  | Good         |
+| Soya beans          | Global           | 2021             | 27.9            | Low              | 3           | 360,541,000   | 131,574,000    | 2.74  | Neutral      |
+| Cocoa beans         | Global           | 2018             | 29.6            | Low              | 3           | 5,506,006     | 11,414,102     | 0.48  | Neutral      |
+| Wheat               | Global           | 2022             | 17.1            | Low              | 4           | 789,014,000   | 219,580,000    | 3.59  | Good         |
+| Corn                | Global           | 2021             | 23.2            | Low              | 4           | 1,217,673,000 | 206,834,000    | 5.89  | Good         |
+| Rice                | Global           | 2021             | 32.7            | Moderate         | 3           | 513,820,000   | 165,614,000    | 3.10  | Neutral      |
+| Coffee, green       | Global           | 2019             | 27.2            | Low              | 4           | 10,141,800    | 12,039,953     | 0.84  | Good         |
+| Sugar cane          | Global           | 2019             | 22.8            | Low              | 2           | 125,867,000   | 28,335,147     | 4.44  | Fair         |
+| Rice                | India            | 2021             | 34.6            | Moderate         | 4           | 129,471,000   | 46,279,000     | 2.8   | Good         |
+| Corn                | China            | 2021             | 25.0            | Low              | 4           | 272,552,000   | 43,324,000     | 6.29  | Good         |
+| Wheat               | United States    | 2023             | 32.6            | Moderate         | 3           | 49,314,000    | 15,084,000     | 3.27  | Neutral      |
+| Corn                | Russia           | 2014             | 32.1            | Moderate         | 3           | 11,325,000    | 2,596,000      | 4.36  | Neutral      |
+| Rice                | Pakistan         | 2024             | 51.6            | Very High        | 4           | 10,000,000    | 3,800,000      | 2.63  | Good         |
+| Cocoa beans         | Brazil           | 2022             | 16.8            | Low              | 4           | 273,873       | 590,232        | 0.46  | Good         |
+| (…full table available on request for all 50+ commodity-location pairs…)
+
+### Interpretation
+
+Years **2021** and **2022** are the most recurring matches and represent recent, relevant climate risk analogues for 2025, especially for global indicators. Most key commodities in major producing regions had **low or moderate climate risk** in those years, with WAPR values indicating relatively **favorable or typical growing conditions**. This bodes well for supply chain stability and yield forecasts if current risk levels track with those analogues.
+
+*It is important for stakeholders to refer to these specific years for operational scenario planning, price hedging, or logistics preparedness, as they offer relevant signals for yield and supply risk patterns.*
+
+*Data Source: climate_risk_most_similar_year table, Climate Risk Datasets, data retrieved 2025-08-19.*
+
+============================================================
+Execution Time: 30.47 seconds
+Timestamp: 2025-08-19T01:35:00.994916
