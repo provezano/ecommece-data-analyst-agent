@@ -2,6 +2,22 @@
 
 A conversational AI chatbot powered by CrewAI for agricultural climate risk analysis. It processes data from internal APIs to answer complex questions about global commodity crop risk, providing insights on climate volatility and production forecasts.
 
+## ⚡ (Very) Quick Start
+
+**Docker (Recommended):**
+```bash
+make chatbot
+```
+
+**Local with uv:**
+```bash
+uv run src/climate_risk_crew/main.py chatbot
+```
+
+*Features beautiful markdown rendering with Rich! 🎨*
+
+![Climate Risk Chatbot Interface](https://i.postimg.cc/PqsDpcFp/climate.jpg)
+
 ## 📋 Technical Challenge - Q&A Results
 
 **Question 1:** What country has the highest current climate risk?

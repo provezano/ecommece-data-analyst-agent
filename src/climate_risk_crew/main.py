@@ -9,6 +9,15 @@ from loguru import logger
 
 from climate_risk_crew.crew import ClimateRiskCrew
 
+try:
+    from rich.console import Console
+    from rich.markdown import Markdown
+    from rich.panel import Panel
+    from rich.text import Text
+    RICH_AVAILABLE = True
+except ImportError:
+    RICH_AVAILABLE = False
+
 warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 
 def configure_logging(enable_logging=True, level="INFO"):
@@ -521,16 +530,34 @@ def chatbot():
     """
     Interactive chatbot mode for Climate Risk Crew.
     Allows users to ask multiple questions in a conversational format.
+    Uses Rich for beautiful markdown rendering if available.
     """
     # Disable loguru logging for cleaner chatbot experience
     configure_logging(enable_logging=False)
     
-    print("🌡️  Welcome to Climate Risk Crew Chatbot!")
-    print("=" * 50)
-    print("Ask me anything about climate risk analysis.")
-    print("Type 'quit', 'exit', or 'bye' to end the conversation.")
-    print("Type 'help' to see example questions.")
-    print("=" * 50)
+    # Initialize Rich console if available
+    if RICH_AVAILABLE:
+        console = Console()
+        
+        # Welcome message with Rich styling
+        welcome_panel = Panel(
+            Text("🌡️  Welcome to Climate Risk Crew Chatbot!\n\n"
+                 "Ask me anything about climate risk analysis.\n"
+                 "Type 'quit', 'exit', or 'bye' to end the conversation.\n"
+                 "Type 'help' to see example questions.", 
+                 style="bold cyan"),
+            title="Climate Risk Chatbot",
+            border_style="green"
+        )
+        console.print(welcome_panel)
+    else:
+        # Fallback to regular print if Rich is not available
+        print("🌡️  Welcome to Climate Risk Crew Chatbot!")
+        print("=" * 50)
+        print("Ask me anything about climate risk analysis.")
+        print("Type 'quit', 'exit', or 'bye' to end the conversation.")
+        print("Type 'help' to see example questions.")
+        print("=" * 50)
     
     session_count = 0
     
@@ -541,22 +568,43 @@ def chatbot():
             
             # Check for exit commands
             if user_input.lower() in ['quit', 'exit', 'bye', 'q']:
-                print("\n👋 Thank you for using Climate Risk Crew! Goodbye!")
+                if RICH_AVAILABLE:
+                    console.print("\n👋 Thank you for using Climate Risk Crew! Goodbye!", style="bold green")
+                else:
+                    print("\n👋 Thank you for using Climate Risk Crew! Goodbye!")
                 break
             
             # Check for empty input
             if not user_input:
-                print("❓ Please ask a question about climate risk.")
+                if RICH_AVAILABLE:
+                    console.print("❓ Please ask a question about climate risk.", style="yellow")
+                else:
+                    print("❓ Please ask a question about climate risk.")
                 continue
             
             # Show help
             if user_input.lower() in ['help', 'h', '?']:
-                print("\n💡 Example questions you can ask:")
-                print("• What country has the highest current climate risk?")
-                print("• How does Brazil's climate risk compare to other countries?")
-                print("• What regions show climate risk spikes?")
-                print("• What is the relationship between yield rating and risk?")
-                print("• Which countries have the lowest historical climate risk?")
+                if RICH_AVAILABLE:
+                    help_md = """
+# 💡 Example Questions
+
+You can ask me about:
+
+- **Current Risk**: What country has the highest current climate risk?
+- **Comparisons**: How does Brazil's climate risk compare to other countries?
+- **Trends**: What regions show climate risk spikes?
+- **Analysis**: What is the relationship between yield rating and risk?
+- **Safety**: Which countries have the lowest historical climate risk?
+- **Forecasts**: What is the global climate risk forecast for 2025?
+"""
+                    console.print(Markdown(help_md))
+                else:
+                    print("\n💡 Example questions you can ask:")
+                    print("• What country has the highest current climate risk?")
+                    print("• How does Brazil's climate risk compare to other countries?")
+                    print("• What regions show climate risk spikes?")
+                    print("• What is the relationship between yield rating and risk?")
+                    print("• Which countries have the lowest historical climate risk?")
                 continue
             
             session_count += 1
@@ -567,23 +615,44 @@ def chatbot():
                 'current_date': str(datetime.now().strftime('%Y-%m-%d'))
             }
             
-            print(f"\n🔄 Climate Risk Bot is thinking... (Query #{session_count})")
-            print("-" * 50)
+            if RICH_AVAILABLE:
+                console.print(f"\n🔄 Climate Risk Bot is thinking... (Query #{session_count})", style="blue")
+            else:
+                print(f"\n🔄 Climate Risk Bot is thinking... (Query #{session_count})")
+                print("-" * 50)
             
             # Run the crew analysis
             result = ClimateRiskCrew().crew().kickoff(inputs=inputs)
             
-            print("\n🤖 Climate Risk Bot:")
-            print("-" * 20)
-            print(result)
-            print("-" * 50)
+            # Display result with Rich markdown rendering or fallback to plain text
+            if RICH_AVAILABLE:
+                # Create a panel with the bot response
+                bot_panel = Panel(
+                    Markdown(str(result)),
+                    title="🤖 Climate Risk Bot Response",
+                    border_style="blue",
+                    padding=(1, 2)
+                )
+                console.print(bot_panel)
+            else:
+                print("\n🤖 Climate Risk Bot:")
+                print("-" * 20)
+                print(result)
+                print("-" * 50)
             
         except KeyboardInterrupt:
-            print("\n\n👋 Chat interrupted. Goodbye!")
+            if RICH_AVAILABLE:
+                console.print("\n\n👋 Chat interrupted. Goodbye!", style="bold yellow")
+            else:
+                print("\n\n👋 Chat interrupted. Goodbye!")
             break
         except Exception as e:
-            print(f"\n❌ An error occurred: {e}")
-            print("Please try asking your question differently.")
+            if RICH_AVAILABLE:
+                console.print(f"\n❌ An error occurred: {e}", style="red")
+                console.print("Please try asking your question differently.", style="yellow")
+            else:
+                print(f"\n❌ An error occurred: {e}")
+                print("Please try asking your question differently.")
             continue
 
 
@@ -593,7 +662,7 @@ if __name__ == "__main__":
         print("Available commands:")
         print("  run                    - Run with default query")
         print("  run_query \"query\"      - Run with custom query")
-        print("  chatbot                - Interactive chatbot mode")
+        print("  chatbot                - Interactive chatbot mode (with Rich markdown rendering)")
         print("  run_all                - Run all predefined questions")
         print("  train <iterations> <filename> - Train the crew")
         print("  replay <task_id>       - Replay crew execution")
