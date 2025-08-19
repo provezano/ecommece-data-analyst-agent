@@ -16,6 +16,29 @@ uv run src/climate_risk_crew/main.py chatbot
 
 *Features beautiful markdown rendering with Rich! 🎨*
 
+## 🆕 Latest Update: Enhanced Reporting with Data Visualizations
+
+The Climate Risk Crew now includes a **Data Visualizer Agent** that creates comprehensive reports with interactive charts and visual evidence. Each query generates a professional climate risk intelligence report with:
+
+- **Executive Summary** with key findings
+- **Data Analysis** with summary tables  
+- **Visual Evidence** with automatically generated charts (bar, line, scatter, etc.)
+- **Risk Assessment** and actionable recommendations
+- **Professional formatting** with proper chart references
+
+**Sneak Peek - Enhanced Report with Data Visualizations:**
+![Enhanced Climate Risk Report with Data Visualizations](https://i.postimg.cc/tJx6mYyB/climate-v2.jpg)
+
+### Key Features Added:
+✅ **Automatic Chart Generation** - Bar charts, line plots, scatter plots, histograms, and more  
+✅ **Professional Report Format** - Structured markdown reports with visual evidence  
+✅ **Chart Integration** - Seamless embedding of visualizations in reports  
+✅ **Comprehensive Analysis** - Executive summaries, risk assessments, and recommendations  
+✅ **File Management** - Organized output structure with `outputs/charts/` and `outputs/results/`
+
+---
+
+**Previous Version (Chatbot Interface):**
 ![Climate Risk Chatbot Interface](https://i.postimg.cc/PqsDpcFp/climate.jpg)
 
 ## 📋 Technical Challenge - Q&A Results
@@ -220,7 +243,11 @@ docker run --rm -it --env-file deployment/docker/.env.docker climate-risk chatbo
 
 **Single Query:**
 ```bash
+# Basic query (output in terminal)
 docker run --rm --env-file deployment/docker/.env.docker climate-risk run_query "What country has the highest climate risk?"
+
+# With volume mount to access generated reports and charts
+docker run --rm --env-file deployment/docker/.env.docker -v $(pwd)/outputs:/app/outputs climate-risk run_query "What country has the highest climate risk?"
 ```
 
 ### Option 2: Local with uv
@@ -265,23 +292,25 @@ uv run src/climate_risk_crew/main.py chatbot
 - ✅ Clean interface without debug logs
 
 ### 2. Single Query Mode
-Ask one specific question:
+Ask one specific question and get a comprehensive report:
 
 ```bash
-# Docker
-docker run --rm --env-file deployment/docker/.env.docker climate-risk run_query "Your question here"
+# Docker (with volume mount for reports and charts)
+docker run --rm --env-file deployment/docker/.env.docker -v $(pwd)/outputs:/app/outputs climate-risk run_query "Your question here"
 
 # Local
 uv run src/climate_risk_crew/main.py run_query "Your question here"
 make query Q="Your question here"
 ```
 
+*Reports are saved to `outputs/results/climate_risk_report.md` and charts to `outputs/charts/`*
+
 ### 3. Batch Processing
 Generate comprehensive analysis for all predefined questions:
 
 ```bash
-# Docker
-docker run --rm --env-file deployment/docker/.env.docker -v $(pwd)/results:/app/results climate-risk run_all
+# Docker (with volume mount for all outputs)
+docker run --rm --env-file deployment/docker/.env.docker -v $(pwd)/outputs:/app/outputs climate-risk run_all
 
 # Local
 uv run src/climate_risk_crew/main.py run_all
@@ -332,12 +361,18 @@ make all            # Local batch processing
 
 ## 📊 Output
 
-- **Interactive Mode:** Real-time conversation in terminal
-- **Single Query:** Direct answer output
-- **Batch Mode:** Comprehensive results saved to `./results/` directory with:
-  - Individual question folders with answers and metadata
-  - JSON summary of all results
-  - Markdown submission report
+- **Interactive Mode:** Real-time conversation in terminal with enhanced markdown rendering
+- **Single Query:** Professional climate risk intelligence reports with:
+  - **Executive Summary** with key findings
+  - **Data Analysis** with summary tables and metrics
+  - **Visual Evidence** with automatically generated charts (PNG files)
+  - **Risk Assessment** and actionable recommendations
+  - **References** with data sources and chart file paths
+- **Batch Mode:** Comprehensive results saved to `./outputs/` directory with:
+  - **Reports:** Professional markdown reports in `outputs/results/`
+  - **Charts:** Data visualizations in `outputs/charts/` (organized by session UUID)
+  - **Legacy Results:** Individual question folders with answers and metadata in `results/`
+  - JSON summary of all results and markdown submission report
 
 ## 🔧 Configuration
 

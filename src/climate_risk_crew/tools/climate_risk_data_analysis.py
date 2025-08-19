@@ -139,7 +139,6 @@ class ApplyDtypesInput(BaseModel):
 
 def apply_dtypes(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
     """Apply correct data types to DataFrame columns based on TABLE_SCHEMAS."""
-
     if df is None:
         raise ValueError(f"DataFrameNoneError: DataFrame is None for table '{table_name}'")
     if not isinstance(df, pd.DataFrame):
@@ -147,7 +146,6 @@ def apply_dtypes(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
     if df.empty:
         raise ValueError(f"DataFrameEmptyError: DataFrame is empty for table '{table_name}'")
     
-
     schema = TABLE_SCHEMAS.get(table_name)
     if not schema:
         error_msg = f"SchemaNotFoundWarning: No schema found for table '{table_name}'. Available schemas: {list(TABLE_SCHEMAS.keys())}"
@@ -162,7 +160,6 @@ def apply_dtypes(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
     
     for i, column_info in enumerate(schema):
         try:
-
             if not isinstance(column_info, dict):
                 raise TypeError(f"ColumnInfoTypeError: Column info at index {i} should be a dict, got {type(column_info).__name__}")
             
@@ -174,28 +171,23 @@ def apply_dtypes(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
             if not dtype:
                 raise ValueError(f"DtypeMissingError: Dtype missing for column '{column}' at schema index {i}")
 
-
             if column not in df.columns:
                 logger.warning(f"ColumnNotFoundWarning: Column '{column}' from schema not found in DataFrame. Available columns: {list(df.columns)}")
                 continue
 
-
             original_dtype = str(df[column].dtype)
             
             try:
-
                 if dtype == 'boolean':
                     if df[column].dtype == 'object':
                         bool_map = {'true': True, 'false': False}
                         df[column] = df[column].astype(str).str.lower().map(bool_map)
                     df[column] = df[column].astype(dtype)
                 
-
                 elif dtype in ['float64', 'Int64']:
                     df[column] = pd.to_numeric(df[column], errors='coerce')
                     df[column] = df[column].astype(dtype)
                 
-
                 else:
                     df[column] = df[column].astype(dtype)
                 
@@ -223,7 +215,6 @@ def apply_dtypes(df: pd.DataFrame, table_name: str) -> pd.DataFrame:
             conversion_errors.append(error_details)
             logger.warning(f"SchemaProcessingWarning: Error processing schema at index {i}: {e}")
     
-
     logger.info(f"Data type conversion summary for '{table_name}': {successful_conversions} successful, {len(conversion_errors)} warnings")
     
     if conversion_errors and len(conversion_errors) == len(schema):
@@ -341,7 +332,6 @@ class FetchAndQueryDatasetTool(BaseTool):
     
     def _run(self, table_name: str, query: str) -> str:
         """Fetch data from an endpoint and analyze it with SQL query."""
-
         try:
             if table_name not in DATA_SOURCES:
                 available_tables = list(DATA_SOURCES.keys())
@@ -393,7 +383,6 @@ class FetchAndQueryDatasetTool(BaseTool):
             logger.error(error_msg)
             return error_msg
 
-
         try:
             dataset_df = pd.DataFrame(response_data)
             if dataset_df.empty:
@@ -404,7 +393,6 @@ class FetchAndQueryDatasetTool(BaseTool):
             logger.error(error_msg)
             return error_msg
 
-
         try:
             original_dtypes = dataset_df.dtypes.to_dict()
             dataset_df = apply_dtypes(dataset_df, table_name)
@@ -413,7 +401,6 @@ class FetchAndQueryDatasetTool(BaseTool):
             error_msg = f"DataTypeConversionError: Failed to apply data types for {table_name}. Original dtypes: {original_dtypes}. Details: {str(e)}"
             logger.error(error_msg)
             return error_msg
-
 
         try:
             if not query.strip():
@@ -434,7 +421,6 @@ class FetchAndQueryDatasetTool(BaseTool):
             error_msg = f"QueryProcessingError: Unexpected error executing SQL query on {table_name}. Query: {query[:100]}{'...' if len(query) > 100 else ''}. Details: {str(e)}"
             logger.error(error_msg)
             return error_msg
-
 
         try:
             json_result = results_df.to_json(orient='records', indent=2)
@@ -461,7 +447,6 @@ class AsyncFetchAndQueryDatasetTool(BaseTool):
     
     async def _run(self, table_name: str, query: str) -> str:
         """Asynchronously fetch data from an endpoint and analyze it with SQL query."""
-
         try:
             if table_name not in DATA_SOURCES:
                 available_tables = list(DATA_SOURCES.keys())
@@ -470,7 +455,6 @@ class AsyncFetchAndQueryDatasetTool(BaseTool):
         except Exception as e:
             return f"AsyncTableValidationError: Unexpected error validating table name '{table_name}': {str(e)}"
         
-        # asynchronously
         try:
             logger.info(f"Asynchronously fetching data from: {table_name}")
             url = DATA_SOURCES[table_name]["url"]
@@ -508,7 +492,6 @@ class AsyncFetchAndQueryDatasetTool(BaseTool):
             logger.error(error_msg)
             return error_msg
 
-
         try:
             if not isinstance(response_data, list):
                 raise ValueError(f"Expected JSON array, got {type(response_data).__name__}")
@@ -524,7 +507,6 @@ class AsyncFetchAndQueryDatasetTool(BaseTool):
             logger.error(error_msg)
             return error_msg
 
-
         try:
             dataset_df = pd.DataFrame(response_data)
             if dataset_df.empty:
@@ -535,7 +517,6 @@ class AsyncFetchAndQueryDatasetTool(BaseTool):
             logger.error(error_msg)
             return error_msg
 
-
         try:
             original_dtypes = dataset_df.dtypes.to_dict()
             dataset_df = apply_dtypes(dataset_df, table_name)
@@ -544,7 +525,6 @@ class AsyncFetchAndQueryDatasetTool(BaseTool):
             error_msg = f"AsyncDataTypeConversionError: Failed to apply data types for {table_name}. Original dtypes: {original_dtypes}. Details: {str(e)}"
             logger.error(error_msg)
             return error_msg
-
 
         try:
             if not query.strip():
@@ -565,7 +545,6 @@ class AsyncFetchAndQueryDatasetTool(BaseTool):
             error_msg = f"AsyncQueryProcessingError: Unexpected error executing SQL query on {table_name}. Query: {query[:100]}{'...' if len(query) > 100 else ''}. Details: {str(e)}"
             logger.error(error_msg)
             return error_msg
-
 
         try:
             json_result = results_df.to_json(orient='records', indent=2)
