@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  climate-risk:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+    image: climate-risk:latest
+    container_name: climate-risk-chatbot
+    env_file:
+      - .env.docker
+    volumes:
+      # Mount outputs directory for all results and charts
+      - ../../outputs:/app/outputs:rw
+    stdin_open: true
+    tty: true
+    command: ["chatbot"]
+    restart: "no"
+
+  # Service for single query execution
+  climate-risk-query:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+    image: climate-risk:latest
+    env_file:
+      - .env.docker
+    volumes:
+      - ../../outputs:/app/outputs:rw
+    command: ["run_query", "What country has the highest current climate risk?"]
+    restart: "no"
+
+  # Service for batch processing all questions
+  climate-risk-batch:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+    image: climate-risk:latest
+    env_file:
+      - .env.docker
+    volumes:
+      - ../../outputs:/app/outputs:rw
+    command: ["run_all"]
+    restart: "no"
