@@ -188,13 +188,6 @@ Regions showing notable spikes in upcoming seasonal climate risk include **India
 
 ---
 
-## 📊 Data Sources Used
-- climate_risk_by_country - Basic climate risk metrics by country
-- climate_risk_compared_to_historical - Risk level comparisons to 10-year averages
-- climate_risk_current_vs_historical - Detailed trend analysis with daily data
-- climate_risk_global_avg_max - Global averages and maximums by year
-- climate_risk_most_similar_year - Historical year similarity analysis
-
 ## 🚀 Quick Start
 
 ### Option 1: Docker (Recommended)
