@@ -1,9 +1,0 @@
-{
-  "id": 3,
-  "category": "📅 Historical Similarity",
-  "question": "What year was most similar to this season in terms of climate risk?",
-  "description": "Find historical year most similar to current season",
-  "timestamp": "2025-08-19T01:35:00.994916",
-  "status": "completed",
-  "execution_time_seconds": 30.473514
-}

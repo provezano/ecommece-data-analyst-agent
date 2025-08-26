@@ -1,378 +1,286 @@
-# Climate Risk Chatbot
+# Ecommerce Analytics Platform
 
-A conversational AI chatbot powered by CrewAI for agricultural climate risk analysis. It processes data from internal APIs to answer complex questions about global commodity crop risk, providing insights on climate volatility and production forecasts.
+A comprehensive AI-powered analytics platform built with CrewAI for ecommerce data analysis. Features both a modern Streamlit web dashboard and command-line interfaces for analyzing ecommerce datasets, answering complex business questions about sales performance, customer engagement, churn risk, and business analytics with interactive visualizations and professional reporting.
 
-## ⚡ (Very) Quick Start
+## 🌟 Key Features
 
-**Docker (Recommended):**
-```bash
-make chatbot
-```
+### 🖥️ **Multiple User Interfaces**
+- **Streamlit Web Dashboard** - Modern, interactive web interface with real-time chat and visualizations
+- **Interactive CLI Chatbot** - Rich terminal interface with markdown rendering
+- **Command-Line Tools** - Direct query execution and batch processing
 
-**Local with uv:**
-```bash
-uv run src/climate_risk_crew/main.py chatbot
-```
+### ⚡ **High-Performance Architecture**
+- **Async Processing** - Non-blocking operations with concurrent query execution
+- **Dual Tool Support** - Both synchronous and asynchronous tool implementations
+- **Intelligent Caching** - Optimized performance with smart caching mechanisms
+- **Concurrent Execution** - Run multiple queries simultaneously for faster results
 
-*Features beautiful markdown rendering with Rich! 🎨*
+### 📊 **Advanced Analytics & Visualization**
+- **AI-Powered Data Analysis** - CrewAI agents for intelligent data processing
+- **Automatic Chart Generation** - Bar charts, line plots, scatter plots, histograms, heatmaps, and box plots
+- **Professional Reports** - Structured markdown reports with executive summaries and recommendations
+- **Interactive Visualizations** - Dynamic charts with proper integration and file management
 
-## 🆕 Latest Update: Enhanced Reporting with Data Visualizations
+### 🛠️ **Enterprise-Ready Deployment**
+- **Docker Containerization** - Multi-purpose container with Streamlit and CLI support
+- **Docker Compose** - Orchestrated services for different use cases
+- **Volume Mounting** - Persistent storage for reports and visualizations
+- **Environment Configuration** - Flexible configuration for different deployment scenarios
 
-The Climate Risk Crew now includes a **Data Visualizer Agent** that creates comprehensive reports with interactive charts and visual evidence. Each query generates a professional climate risk intelligence report with:
-
-- **Executive Summary** with key findings
-- **Data Analysis** with summary tables  
-- **Visual Evidence** with automatically generated charts (bar, line, scatter, etc.)
-- **Risk Assessment** and actionable recommendations
-- **Professional formatting** with proper chart references
-
-**Sneak Peek - Enhanced Report with Data Visualizations:**
-![Enhanced Climate Risk Report with Data Visualizations](https://i.postimg.cc/tJx6mYyB/climate-v2.jpg)
-
-### Key Features Added:
-✅ **Automatic Chart Generation** - Bar charts, line plots, scatter plots, histograms, and more  
-✅ **Professional Report Format** - Structured markdown reports with visual evidence  
-✅ **Chart Integration** - Seamless embedding of visualizations in reports  
-✅ **Comprehensive Analysis** - Executive summaries, risk assessments, and recommendations  
-✅ **File Management** - Organized output structure with `outputs/charts/` and `outputs/results/`
-
----
-
-**Previous Version (Chatbot Interface):**
-![Climate Risk Chatbot Interface](https://i.postimg.cc/PqsDpcFp/climate.jpg)
-
-## 📋 Technical Challenge - Q&A Results
-
-**Question 1:** What country has the highest current climate risk?
-
-**Answer:**
-The country with the highest current climate risk in 2025 is **Pakistan**, specifically for the commodity **Rice**, with a **WAPR (Weather-Adjusted Production Risk) value of 48.8**. This indicates that among all tracked countries and major crops, Pakistan's rice sector faces the most acute climate-related production volatility at this time.
-
-**Summary Table**
-
-| Country   | Country Code | Commodity | 2025 avg WAPR (Risk Score) |
-|-----------|--------------|-----------|----------------------------|
-| Pakistan  | PK           | Rice      | 48.8                       |
-
----
-
-**Question 2:** How does Brazil's 2025 climate risk compare to its 10-year average?
-
-**Answer:**
-Brazil's **2025 climate risk** for major commodity crops shows a mixed pattern versus its 10-year average: **soybeans and sugar cane face notably higher risk** in 2025, while coffee and cocoa experience less or similar risk, and corn and rice risks remain steady. The most significant increases appear in **soybeans (+6.9 risk points, "More risky")** and **sugar cane (+10.3 risk points, "More risky")**, while coffee is "less risky" (-5.2 points) and cocoa also sees reduced risk.
-
-**Summary Table**
-
-| Commodity              | 10-Year Avg Risk | 2025 Risk | 2025 vs. Avg (Δ) | Risk Comparison   |
-|------------------------|------------------|-----------|------------------|------------------|
-| Cocoa beans            | 26.0             | 14.2      | -11.8            | Just as risky    |
-| Coffee, green          | 40.9             | 35.7      | -5.2             | Less risky       |
-| Corn: Commodity Tracked| 20.9             | 31.1      | +10.2            | Just as risky    |
-| Rice                   | 25.0             | 28.2      | +3.2             | Just as risky    |
-| Soya beans             | 26.1             | 36.5      | +6.9             | More risky       |
-| Sugar cane             | 27.6             | 37.9      | +10.3            | More risky       |
-
----
-
-**Question 3:** What year was most similar to this season in terms of climate risk?
-
-**Answer:**
-For the current 2025 growing season, the **most similar historical years in terms of climate risk** for major global commodity crops are primarily **2021 and 2022**, exhibiting low to moderate risk levels based on WAPR scores. For example, the global seasons for **oil palm fruit, soya beans, and rice** most resemble **2021**, and **wheat** is most similar to **2022**. This pattern is consistent across numerous key producing nations and commodities, indicating that the **2021 and 2022 seasons provide the best recent analogues for supply chain risk management and yield expectations in 2025**.
-
-**Summary Table**
-
-| Commodity           | Country/Region    | Most Similar Year | Historical WAPR | Risk Category    | Star Rating | Production    | Area Harvested | Yield | Yield Rating |
-|---------------------|------------------|------------------|-----------------|------------------|-------------|---------------|----------------|-------|--------------|
-| Oil palm fruit      | Global           | 2021             | 17.5            | Low              | 4           | 73,075,000    | 25,362,000     | 2.88  | Good         |
-| Soya beans          | Global           | 2021             | 27.9            | Low              | 3           | 360,541,000   | 131,574,000    | 2.74  | Neutral      |
-| Cocoa beans         | Global           | 2018             | 29.6            | Low              | 3           | 5,506,006     | 11,414,102     | 0.48  | Neutral      |
-| Wheat               | Global           | 2022             | 17.1            | Low              | 4           | 789,014,000   | 219,580,000    | 3.59  | Good         |
-| Corn                | Global           | 2021             | 23.2            | Low              | 4           | 1,217,673,000 | 206,834,000    | 5.89  | Good         |
-| Rice                | Global           | 2021             | 32.7            | Moderate         | 3           | 513,820,000   | 165,614,000    | 3.10  | Neutral      |
-
----
-
-**Question 4:** What is the global average climate risk forecast for 2025?
-
-**Answer:**
-The **global average climate risk forecast for 2025**—measured as the average WAPR (Weather Adjusted Production Risk) across key commodity crops—ranges from **16.5 to 27.4** depending on the crop, with the highest average risk predicted for **soya beans (27.4)** and the lowest for **oil palm fruit (16.5)**. These values signal a moderate to elevated global climate risk outlook for major agricultural commodities in 2025.
-
-**Summary Table**
-
-| Commodity             | Global Avg WAPR (2025) | Global Max WAPR (2025) |
-|-----------------------|-----------------------|------------------------|
-| Cocoa beans           | 26.4                  | 56.1                   |
-| Coffee, green         | 25.6                  | 48.0                   |
-| Corn: Commodity Tracked| 22.8                 | 40.8                   |
-| Oil palm fruit        | 16.5                  | 33.8                   |
-| Rice                  | 25.5                  | 46.2                   |
-| Soya beans            | 27.4                  | 51.2                   |
-
----
-
-**Question 5:** How does EU's climate risk in 2025 compare to 2024?
-
-**Answer:**
-**EU climate risk is projected to improve in 2025 compared to 2024.** Across major crop risk metrics, the average risk score for the European Union decreases in 2025 for all displayed commodities, with risk levels shifting from "More risky" or "Just as risky" in 2024 to either "Less risky" or lower scores in 2025.
-
-**Summary Table**
-
-| Commodity | 2024 Risk Score | 2025 Risk Score | Historical Risk Score | 2025 vs 2024 | 2024 Risk Level    |
-|-----------|----------------|----------------|----------------------|--------------|--------------------|
-| Corn      | 30.5           | 16.6           | 21.6                 | Lower        | More risky         |
-| Wheat     | 26.6           | 23.5           | 30.3                 | Lower        | Less risky         |
-| Rice      | 41.4           | 35.0           | 38.6                 | Lower        | Just as risky      |
-
----
-
-**Question 6:** What are the top 3 countries with the lowest historical climate risk?
-
-**Answer:**
-The three countries with the **lowest historical climate risk** (as measured by average historical WAPR across all major commodities) are **Cambodia**, **Malaysia**, and **Cameroon**. Cambodia leads with the lowest average risk score of **13.0**, followed by Malaysia at **17.9**, and Cameroon at **19.2**.
-
-**Summary Table**
-
-| Country   | Average Historical Climate Risk (WAPR) |
-|-----------|----------------------------------------|
-| Cambodia  | 13.0                                   |
-| Malaysia  | 17.9                                   |
-| Cameroon  | 19.2                                   |
-
----
-
-**Question 7:** What is the trend in maximum climate risk from 2016 to 2025?
-
-**Answer:**
-The maximum global climate risk score (WAPR) for commodity crops **peaked in 2017 and 2023 at 100.0**, before dropping sharply to **89.6 in 2024** and then declining further to **56.1 in 2025**. This indicates that while risk levels were extremely elevated through much of the period, there has been a notable decline in projected maximum risk by 2025.
-
-**Summary Table**
-
-| Year | Maximum Climate Risk (WAPR) |
-|------|----------------------------|
-| 2016 | 88.8                       |
-| 2017 | 100.0                      |
-| 2018 | 90.1                       |
-| 2019 | 85.7                       |
-| 2020 | 86.6                       |
-| 2021 | 86.8                       |
-| 2022 | 89.0                       |
-| 2023 | 100.0                      |
-| 2024 | 89.6                       |
-| 2025 | 56.1                       |
-
----
-
-**Question 8:** How has India's climate risk changed from 2024 to 2025?
-
-**Answer:**
-In the past year, **India's overall climate risk for major commodity crops has remained mixed but largely stable**, with risk increasing for some crops (notably Wheat, Coffee, and Soya beans) and decreasing or stable for others (Corn, Rice, Sugar cane, Cocoa). The average risk score across key commodities shifted only modestly between **2024 and 2025**, suggesting neither a dramatic escalation nor marked improvement in climate pressure on India's agricultural sector.
-
-**Summary Table**
-
-| Commodity           | Historical Risk Score | 2024 Risk Score | 2025 Risk Score | 2025 Risk Level         |
-|---------------------|----------------------|-----------------|-----------------|-------------------------|
-| Sugar cane          | 34.0                 | 30.6            | 30.0            | Just as risky           |
-| Soya beans          | 36.7                 | 42.1            | 36.4            | Much more risky         |
-| Corn                | 38.1                 | 29.2            | 24.3            | Less risky              |
-| Wheat               | 41.8                 | 34.4            | 43.3            | More risky              |
-| Cocoa beans         | 47.0                 | 44.9            | 45.7            | Just as risky           |
-| Rice                | 43.5                 | 35.5            | 41.3            | Less risky              |
-| Coffee, green       | 37.9                 | 46.3            | 45.0            | Much more risky         |
-
----
-
-**Question 9:** What is the relationship between yield rating and risk category?
-
-**Answer:**
-For the current 2025 growing season, the analysis shows that a **higher yield rating** is significantly more likely to occur in a **Low or Moderate risk category**. In contrast, "High" and "Very High" risk categories are much less likely to be associated with favorable yield ratings such as "Good" or "Great." The most frequent pairing is **Neutral or Good yield ratings** with **Low or Moderate risk**.
-
-**Summary Table**
-
-| Yield Rating | Risk Category     | Count |
-|--------------|------------------|-------|
-| Fair         | Low              | 2     |
-| Fair         | Moderate         | 1     |
-| Good         | Low              | 12    |
-| Good         | Moderate         | 7     |
-| Good         | High             | 1     |
-| Good         | Moderately High  | 1     |
-| Good         | Very High        | 1     |
-| Great        | High             | 1     |
-| Neutral      | Low              | 22    |
-| Neutral      | Moderate         | 15    |
-| Neutral      | High             | 4     |
-| Neutral      | Moderately High  | 2     |
-
----
-
-**Question 10:** Which regions are showing spikes in upcoming seasonal climate risk?
-
-**Answer:**
-Regions showing notable spikes in upcoming seasonal climate risk include **India (Wheat)**, **Pakistan (Wheat)**, and **Bangladesh (Rice)**, each flagged as "More risky" and recording some of the highest projected risk scores for the coming season. Several South American producers (notably Brazil and Argentina) also appear with elevated risk, particularly for soybeans and corn.
-
-**Summary Table**
-
-| Country      | Commodity                 | Upcoming Year Risk Score | Risk Level     |
-|--------------|---------------------------|--------------------------|---------------|
-| **India**        | Wheat                     | **43.3**                  | More risky     |
-| **Pakistan**     | Wheat                     | **42.1**                  | More risky     |
-| **Bangladesh**   | Rice                      | **41.2**                  | More risky     |
-| Brazil       | Soya beans                | 33.0                     | More risky     |
-| Argentina    | Corn: Commodity Tracked   | 31.4                     | More risky     |
-| Argentina    | Soya beans                | 30.3                     | More risky     |
-| China        | Wheat                     | 28.9                     | Less risky     |
-| Brazil       | Rice                      | 28.5                     | Just as risky  |
-| Indonesia    | Rice                      | 21.9                     | Just as risky  |
-| Brazil       | Corn: Commodity Tracked   | 18.8                     | Just as risky  |
+### 📈 **Comprehensive Ecommerce Analytics**
+- **Sales Performance Analysis** - Product category and regional performance metrics
+- **Customer Engagement Tracking** - Regional engagement patterns and historical comparisons
+- **Churn Risk Assessment** - Customer retention analysis and risk predictions
+- **Market Intelligence** - Competitiveness analysis and forecasting
+- **Daily Trends Analysis** - Promotional impact and sales pattern recognition
 
 ---
 
 ## 🚀 Quick Start
 
-### Option 1: Docker (Recommended)
+### Option 1: Streamlit Web Dashboard (Recommended)
 
-**Interactive Chatbot Mode:**
+**Local Development:**
 ```bash
-# Build and start the interactive chatbot
-make chatbot
+# Install dependencies
+uv sync
 
-# Or manually:
-docker build -t climate-risk -f deployment/docker/Dockerfile .
-docker run --rm -it --env-file deployment/docker/.env.docker climate-risk chatbot
+# Start the web dashboard
+make ui
+# Or directly: uv run streamlit run src/ecommerce_analytics_crew/streamlit_app.py
 ```
 
-**Single Query:**
+**Docker:**
 ```bash
-# Basic query (output in terminal)
-docker run --rm --env-file deployment/docker/.env.docker climate-risk run_query "What country has the highest climate risk?"
+# Build and start web dashboard
+make ui-docker
 
-# With volume mount to access generated reports and charts
-docker run --rm --env-file deployment/docker/.env.docker -v $(pwd)/outputs:/app/outputs climate-risk run_query "What country has the highest climate risk?"
+# Or with docker-compose
+make docker-compose-ui
 ```
 
-### Option 2: Local with uv
+The dashboard will be available at `http://localhost:8501` with:
+- 💬 **Interactive Chat Interface** - Ask questions in natural language
+- 📊 **Real-time Visualizations** - Charts generated automatically
+- 📁 **Report Downloads** - Professional markdown reports
+- ⚡ **Async Processing** - Fast, non-blocking operations
+
+### Option 2: Command Line Interface
 
 **Prerequisites:**
 - Python 3.10-3.13
 - [uv package manager](https://docs.astral.sh/uv/getting-started/installation/)
 
-**Installation:**
+**Single Query (Async - Fastest):**
 ```bash
-# Install dependencies
-uv sync
+# Local
+make query Q="What product category has the highest sales performance?"
 
-# Interactive query mode
-uv run src/climate_risk_crew/main.py chatbot
-
-# Single query
-uv run src/climate_risk_crew/main.py run_query "What country has the highest climate risk?"
-
-# Using Makefile shortcuts
-make query Q="What country has the highest climate risk?"
+# Docker
+make docker-query Q="What product category has the highest sales performance?"
 ```
 
-## 🤖 Usage Modes
-
-### 1. Interactive Chatbot (Primary)
-Start a conversational session where you can ask multiple questions:
-
+**Interactive Chatbot:**
 ```bash
+# Local with Rich markdown rendering
+uv run src/ecommerce_analytics_crew/main.py chatbot
+
 # Docker
 make chatbot
+```
 
+**Batch Processing (All Questions):**
+```bash
+# Concurrent processing (fastest)
+make all-concurrent
+
+# Docker with volume mounting for outputs
+make docker-compose-batch
+```
+
+## 🖥️ Interface Options
+
+### 1. Streamlit Web Dashboard (Primary)
+Modern web interface with interactive features:
+
+```bash
 # Local
-uv run src/climate_risk_crew/main.py chatbot
+make ui
+
+# Docker
+make ui-docker
 ```
 
 **Features:**
-- ✅ Real-time conversation with the Climate Risk Crew
-- ✅ Multiple questions in one session
-- ✅ Type `help` for example questions
-- ✅ Type `quit`, `exit`, or `bye` to end
-- ✅ Clean interface without debug logs
+- 🌐 **Web-based Interface** - Access via browser at `localhost:8501`
+- 💬 **Real-time Chat** - Interactive conversation with AI agents
+- 📊 **Live Visualizations** - Charts appear automatically with analysis
+- 📁 **Session Management** - Chat history and downloadable reports
+- ⚡ **Async Processing** - Non-blocking operations for better UX
+- 🎨 **Modern UI** - Clean, responsive design with sidebar navigation
 
-### 2. Single Query Mode
-Ask one specific question and get a comprehensive report:
-
-```bash
-# Docker (with volume mount for reports and charts)
-docker run --rm --env-file deployment/docker/.env.docker -v $(pwd)/outputs:/app/outputs climate-risk run_query "Your question here"
-
-# Local
-uv run src/climate_risk_crew/main.py run_query "Your question here"
-make query Q="Your question here"
-```
-
-*Reports are saved to `outputs/results/climate_risk_report.md` and charts to `outputs/charts/`*
-
-### 3. Batch Processing
-Generate comprehensive analysis for all predefined questions:
+### 2. Interactive CLI Chatbot
+Rich terminal interface with markdown rendering:
 
 ```bash
-# Docker (with volume mount for all outputs)
-docker run --rm --env-file deployment/docker/.env.docker -v $(pwd)/outputs:/app/outputs climate-risk run_all
+# Local (with Rich formatting)
+uv run src/ecommerce_analytics_crew/main.py chatbot
 
-# Local
-uv run src/climate_risk_crew/main.py run_all
-make all
+# Docker
+make chatbot
 ```
+
+**Features:**
+- 🎨 **Rich Markdown Rendering** - Beautiful terminal formatting
+- 💬 **Multi-turn Conversations** - Ask multiple questions per session
+- 📋 **Built-in Help** - Type `help` for example questions
+- 🚪 **Easy Exit** - Type `quit`, `exit`, or `bye` to end
+
+### 3. Direct Query Execution
+Single command execution for specific questions:
+
+```bash
+# Local (async - fastest)
+make query Q="What product category has the highest sales performance?"
+
+# Docker with volume mounting
+make docker-query Q="Your question here"
+
+# Manual execution
+uv run src/ecommerce_analytics_crew/main.py run_query_async "Your question"
+```
+
+### 4. Batch Processing
+Process all predefined analytics questions:
+
+```bash
+# Concurrent processing (fastest)
+make all-concurrent
+
+# Docker Compose batch processing
+make docker-compose-batch
+
+# Sequential async processing
+uv run src/ecommerce_analytics_crew/main.py run_all_async
+```
+
+*All modes save reports to `outputs/results/` and charts to `outputs/charts/`*
 
 ## 📝 Example Questions
 
-- "What country has the highest current climate risk?"
-- "How does Brazil's 2025 climate risk compare to its 10-year average?"
-- "What regions are showing spikes in upcoming seasonal climate risk?"
-- "What is the relationship between yield rating and risk category?"
-- "Which countries have the lowest historical climate risk?"
+- "What product category has the highest current sales performance?"
+- "How does North America's 2024 customer engagement compare to its historical average?"
+- "What regions have the highest customer churn risk?"
+- "How do promotional days impact daily sales performance?"
+- "What is the relationship between customer satisfaction and conversion rates?"
 
 ## 🛠️ Development
 
-**Project Structure:**
+### Project Structure
 ```
-climate_risk_crew/
-├── src/climate_risk_crew/
-│   ├── config/              # Agent and task configurations
-│   ├── tools/               # Climate risk analysis tools
-│   ├── crew.py             # CrewAI setup
-│   └── main.py             # Entry point
-├── deployment/docker/       # Docker configuration
-├── knowledge/              # User preferences
-└── tests/                  # Test files
+ecommerce-analytics-platform/
+├── src/ecommerce_analytics_crew/
+│   ├── config/                    # Agent and task YAML configurations
+│   ├── tools/                     # Data analysis and visualization tools
+│   │   ├── ecommerce_data_analysis.py      # Sync data tools
+│   │   ├── async_ecommerce_data_analysis.py # Async data tools
+│   │   ├── data_visualization_tool.py       # Sync visualization
+│   │   └── async_data_visualization_tool.py # Async visualization
+│   ├── ui/                        # UI components
+│   ├── crew.py                    # CrewAI setup with async support
+│   ├── main.py                    # CLI entry point
+│   └── streamlit_app.py           # Web dashboard
+├── src/config/                    # Global configuration
+│   ├── data_config.py            # Data sources and schemas
+│   └── logging_config.py         # Logging configuration
+├── deployment/docker/             # Docker and compose files
+├── data/                         # Ecommerce datasets (JSON)
+├── outputs/                      # Generated reports and charts
+│   ├── results/                  # Markdown reports
+│   └── charts/                   # PNG visualizations
+├── tests/                        # Test suite
+├── run_streamlit.py              # Streamlit launcher
+├── Makefile                      # Development commands
+└── pyproject.toml                # Dependencies and configuration
 ```
 
-**Available Commands:**
+### Available Commands
+
+**Web Dashboard:**
 ```bash
-# Local development
-uv run src/climate_risk_crew/main.py chatbot     # Interactive mode
-uv run src/climate_risk_crew/main.py run_query   # Single query
-uv run src/climate_risk_crew/main.py run_all     # Batch processing
-
-# Docker
-docker build -t climate-risk -f deployment/docker/Dockerfile .
-docker run --rm -it climate-risk chatbot         # Interactive
-docker run --rm climate-risk run_query "..."     # Single query
-
-# Makefile shortcuts
-make help           # Show all available commands
-make chatbot        # Docker interactive mode
-make query Q="..."  # Local single query
-make all            # Local batch processing
+make ui                           # Start Streamlit dashboard locally
+make ui-docker                    # Start dashboard in Docker
+make docker-compose-ui            # Start with docker-compose
 ```
 
-## 📊 Output
+**CLI Operations:**
+```bash
+# Query execution (async recommended)
+make query Q="your question"      # Local async query
+make docker-query Q="question"    # Docker async query
 
-- **Interactive Mode:** Real-time conversation in terminal with enhanced markdown rendering
-- **Single Query:** Professional climate risk intelligence reports with:
-  - **Executive Summary** with key findings
-  - **Data Analysis** with summary tables and metrics
-  - **Visual Evidence** with automatically generated charts (PNG files)
-  - **Risk Assessment** and actionable recommendations
-  - **References** with data sources and chart file paths
-- **Batch Mode:** Comprehensive results saved to `./outputs/` directory with:
-  - **Reports:** Professional markdown reports in `outputs/results/`
-  - **Charts:** Data visualizations in `outputs/charts/` (organized by session UUID)
-  - **Legacy Results:** Individual question folders with answers and metadata in `results/`
-  - JSON summary of all results and markdown submission report
+# Interactive modes
+uv run src/ecommerce_analytics_crew/main.py chatbot  # CLI chatbot
+make chatbot                      # Docker chatbot
+
+# Batch processing
+make all-concurrent               # Concurrent processing (fastest)
+make docker-compose-batch         # Docker batch processing
+```
+
+**Development & Testing:**
+```bash
+make test                         # Run test suite
+make test-cov                     # Run tests with coverage
+make help                         # Show all available commands
+```
+
+**Docker Operations:**
+```bash
+make docker-build                 # Build Docker image
+make docker-compose-down           # Stop all services
+```
+
+## 📊 Output & Results
+
+### 🌐 **Streamlit Web Dashboard**
+- **Interactive Chat Interface** - Real-time conversation with AI agents
+- **Live Visualizations** - Charts appear automatically during analysis
+- **Session Management** - Chat history and conversation persistence
+- **Downloadable Reports** - Professional markdown reports with embedded charts
+- **Responsive Design** - Works on desktop and mobile devices
+
+### 🖥️ **CLI & Terminal Output**
+- **Rich Markdown Rendering** - Beautiful formatting with syntax highlighting
+- **Professional Reports** - Structured business intelligence reports
+- **Real-time Processing** - Live updates during async operations
+- **Session Summaries** - Execution time and performance metrics
+
+### 📁 **File System Outputs**
+**Organized Directory Structure:**
+```
+outputs/
+├── results/                    # Professional markdown reports
+│   └── ecommerce_report.md    # Latest comprehensive report
+├── charts/                     # Data visualizations
+│   └── [session-uuid]/        # Session-specific charts
+│       ├── bar_chart_001.png  # Sales performance charts
+│       ├── line_plot_002.png  # Trend analysis charts
+│       └── scatter_003.png    # Correlation analysis
+└── [batch-results]/           # Batch processing outputs
+    ├── comprehensive_results.json
+    ├── DATA_ANALYST_SUBMISSION.md
+    └── question_folders/
+```
+
+**Report Features:**
+- 📋 **Executive Summary** - Key business findings and insights
+- 📊 **Data Analysis** - Summary tables with metrics and statistics
+- 📈 **Visual Evidence** - Automatically generated charts (bar, line, scatter, heatmap, box plots)
+- ⚠️ **Risk Assessment** - Customer churn and performance risk analysis
+- 💡 **Actionable Recommendations** - Business strategy suggestions
+- 🔗 **References** - Data sources and chart file paths
+- ⏱️ **Performance Metrics** - Query execution times and caching info
 
 ## 🔧 Configuration
 
@@ -411,4 +319,53 @@ export OPENAI_API_KEY=your_openai_api_key_here
 export MODEL=gpt-4
 ```
 
-The chatbot uses CrewAI with custom climate risk analysis tools that integrate with internal APIs to provide accurate, data-driven insights about agricultural climate risks worldwide.
+## 🔬 Technical Implementation
+
+### **Architecture & Framework**
+- **CrewAI Multi-Agent System** - Coordinated AI agents for data analysis, visualization, and reporting
+- **Async-First Design** - Non-blocking operations with concurrent processing capabilities
+- **Dual Tool Architecture** - Both synchronous and asynchronous tool implementations
+- **Intelligent Caching** - Smart caching mechanisms for improved performance
+
+### **Data Processing Stack**
+- **DuckDB** - High-performance in-memory SQL analytics engine
+- **Pandas** - Advanced data manipulation and analysis
+- **JSON Data Sources** - Structured ecommerce datasets with comprehensive schemas
+- **Data Type Optimization** - Automatic dtype conversion and memory optimization
+
+### **Visualization & Reporting**
+- **Matplotlib & Seaborn** - Professional chart generation (bar, line, scatter, heatmap, box plots)
+- **Async File I/O** - Non-blocking chart generation and file operations
+- **Structured Reports** - Markdown-based business intelligence reports
+- **Session Management** - UUID-based organization of outputs and visualizations
+
+### **User Interfaces**
+- **Streamlit** - Modern web dashboard with real-time chat and visualizations
+- **Rich Terminal** - Enhanced CLI with markdown rendering and beautiful formatting
+- **Command-Line Tools** - Direct execution capabilities for automation
+
+### **Deployment & DevOps**
+- **Docker Containerization** - Multi-purpose container with Streamlit and CLI support
+- **Docker Compose** - Orchestrated services for different deployment scenarios
+- **uv Package Manager** - Fast Python package management and virtual environments
+- **Volume Mounting** - Persistent storage for reports and visualizations
+
+### **Performance Features**
+- **Concurrent Processing** - Multiple queries executed simultaneously
+- **Thread Pool Execution** - CPU-intensive operations in separate threads
+- **Async Tools** - Non-blocking data operations and file I/O
+- **Smart Caching** - Function-level caching for repeated operations
+
+### **Data Sources**
+The platform analyzes comprehensive ecommerce datasets including:
+- **Global Sales Performance** - Product category and regional performance metrics
+- **Customer Engagement** - Regional engagement patterns and historical comparisons
+- **Daily Sales Trends** - Promotional impact and daily performance data
+- **Sales Forecasting** - Market analysis and analog forecasting data
+- **Churn Risk Analysis** - Customer retention and risk assessment data
+
+### **Quality Assurance**
+- **Comprehensive Test Suite** - Unit tests with pytest and coverage reporting
+- **Type Safety** - Pydantic models for data validation and type checking
+- **Error Handling** - Robust error handling with detailed logging
+- **Performance Monitoring** - Execution time tracking and performance metrics

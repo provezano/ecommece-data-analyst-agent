@@ -1,4 +1,4 @@
-# Climate Risk Crew - Multi-purpose Container
+# Ecommerce Analytics Crew - Multi-purpose Container with Streamlit UI
 FROM ghcr.io/astral-sh/uv:python3.11-bookworm-slim
 
 # Set environment variables
@@ -9,10 +9,17 @@ ENV PYTHONUNBUFFERED=1 \
     CREWAI_TELEMETRY_OPT_OUT=true \
     OTEL_SDK_DISABLED=true \
     CI=true \
-    NON_INTERACTIVE=false
+    NON_INTERACTIVE=false \
+    STREAMLIT_SERVER_PORT=8501 \
+    STREAMLIT_SERVER_ADDRESS=0.0.0.0 \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    STREAMLIT_SERVER_HEADLESS=true
 
 # Set working directory
 WORKDIR /app
+
+# Install system dependencies for healthcheck
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
 
 # Install dependencies with cache optimization
 RUN --mount=type=cache,target=/root/.cache/uv \
@@ -24,6 +31,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY pyproject.toml uv.lock ./
 COPY src/ ./src/
 COPY knowledge/ ./knowledge/
+COPY data/ ./data/
 
 # Install project with timeout and retry logic
 RUN --mount=type=cache,target=/root/.cache/uv \
@@ -39,6 +47,43 @@ RUN mkdir -p /app/outputs/results /app/outputs/charts && \
 
 USER appuser
 
-# Default entrypoint - can be overridden
-ENTRYPOINT ["uv", "run", "src/climate_risk_crew/main.py"]
-CMD ["run_query", "What country has the highest current climate risk?"]
+# Expose Streamlit port
+EXPOSE 8501
+
+# Create a flexible entrypoint script
+RUN echo '#!/bin/bash\n\
+case "$1" in\n\
+    "streamlit")\n\
+        echo "🌐 Starting Streamlit Dashboard..."\n\
+        exec uv run streamlit run src/ecommerce_analytics_crew/streamlit_app.py --server.port=8501 --server.address=0.0.0.0 --browser.gatherUsageStats=false --server.headless=true\n\
+        ;;\n\
+    "chatbot")\n\
+        echo "🤖 Starting Interactive Chatbot (Async Mode)..."\n\
+        exec uv run src/ecommerce_analytics_crew/main.py chatbot\n\
+        ;;\n\
+    "chatbot-sync")\n\
+        echo "🤖 Starting Interactive Chatbot (Sync Mode)..."\n\
+        # Note: Implementing sync chatbot mode in main.py if needed\n\
+        exec uv run src/ecommerce_analytics_crew/main.py chatbot\n\
+        ;;\n\
+    "run_query_async")\n\
+        echo "⚡ Running Async Query: $2"\n\
+        exec uv run src/ecommerce_analytics_crew/main.py run_query_async "$2"\n\
+        ;;\n\
+    "run_all_async")\n\
+        echo "⚡ Running All Questions Async..."\n\
+        exec uv run src/ecommerce_analytics_crew/main.py run_all_async\n\
+        ;;\n\
+    "run_all_async_concurrent")\n\
+        echo "🚀 Running All Questions Concurrently..."\n\
+        exec uv run src/ecommerce_analytics_crew/main.py run_all_async_concurrent\n\
+        ;;\n\
+    *)\n\
+        echo "⚡ Running with async processing: $@"\n\
+        exec uv run src/ecommerce_analytics_crew/main.py "$@"\n\
+        ;;\n\
+esac' > /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+
+# Set the entrypoint
+ENTRYPOINT ["/app/entrypoint.sh"]
+CMD ["run_query_async", "What product category has the highest current sales performance?"]

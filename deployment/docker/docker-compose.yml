@@ -1,44 +1,66 @@
-version: '3.8'
-
 services:
-  climate-risk:
+  # Streamlit Web Dashboard (Recommended)
+  ecommerce-analytics-ui:
     build:
       context: ../..
       dockerfile: deployment/docker/Dockerfile
-    image: climate-risk:latest
-    container_name: climate-risk-chatbot
+    image: ecommerce-analytics:latest
+    container_name: ecommerce-analytics-dashboard
+    env_file:
+      - .env.docker
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount outputs directory for all results and charts
+      - ../../outputs:/app/outputs:rw
+    command: ["streamlit"]
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Interactive Chatbot (Async)
+  ecommerce-analytics-chatbot:
+    build:
+      context: ../..
+      dockerfile: deployment/docker/Dockerfile
+    image: ecommerce-analytics:latest
+    container_name: ecommerce-analytics-chatbot
     env_file:
       - .env.docker
     volumes:
-      # Mount outputs directory for all results and charts
       - ../../outputs:/app/outputs:rw
     stdin_open: true
     tty: true
     command: ["chatbot"]
     restart: "no"
 
-  # Service for single query execution
-  climate-risk-query:
+  # Service for custom async query execution
+  ecommerce-analytics-custom-query:
     build:
       context: ../..
       dockerfile: deployment/docker/Dockerfile
-    image: climate-risk:latest
+    image: ecommerce-analytics:latest
     env_file:
       - .env.docker
     volumes:
       - ../../outputs:/app/outputs:rw
-    command: ["run_query", "What country has the highest current climate risk?"]
+    # This service is meant to be used with docker-compose run command
+    # Example: docker-compose run --rm ecommerce-analytics-custom-query run_query_async "Your custom question"
     restart: "no"
 
-  # Service for batch processing all questions
-  climate-risk-batch:
+  # Service for concurrent batch processing (Fastest)
+  ecommerce-analytics-batch-concurrent:
     build:
       context: ../..
       dockerfile: deployment/docker/Dockerfile
-    image: climate-risk:latest
+    image: ecommerce-analytics:latest
     env_file:
       - .env.docker
     volumes:
       - ../../outputs:/app/outputs:rw
-    command: ["run_all"]
+    command: ["run_all_async_concurrent"]
     restart: "no"
