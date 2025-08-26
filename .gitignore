@@ -1,5 +1,8 @@
 .env.docker
 .DS_Store
+notebooks/*
+data_source_report.txt
+results/*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
